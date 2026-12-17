@@ -78,7 +78,7 @@
     }
     if (!cloud.accounts.length) throw new Error('Es konnte keine Kasse geladen werden.');
     applyCloud(cloud);
-    setStatus('Kassen werden zwischen deinen angemeldeten Geräten synchronisiert', user.email || 'Verbunden', true);
+    setStatus('Kassen werden zwischen deinen angemeldeten Geräten synchronisiert', 'Verbunden', true);
   }
   function signature(s) { return JSON.stringify(s); }
   function applyCloud(s) { const sig=signature(s); if(sig!==lastRemoteSignature){lastRemoteSignature=s;window.kassenApp.applyRemote(s);} }
@@ -95,7 +95,7 @@
     if(removed.length)await api('cash_entries',{method:'DELETE',query:`owner_id=eq.${encodeURIComponent(user.id)}&id=in.(${removed.map(encodeURIComponent).join(',')})`,prefer:'return=minimal'});
     for(const [id,e] of next){const old=prior.get(id);if(!old||old.account_id!==e.account_id||old.description!==e.description||old.date!==e.date||old.income!==e.income||old.expense!==e.expense)await api('cash_entries',{method:'POST',body:{id,owner_id:user.id,account_id:e.account_id,entry_date:e.date,description:e.description,kind:e.income?'income':'expense',amount:e.income||e.expense},prefer:'resolution=merge-duplicates,return=minimal'});}
     lastRemoteSignature=signature(after);
-    setStatus('Kassen werden zwischen deinen angemeldeten Geräten synchronisiert',user.email||'Verbunden',true);
+    setStatus('Kassen werden zwischen deinen angemeldeten Geräten synchronisiert','Verbunden',true);
   }
   function enqueue(change) { if(!user)return; queue=queue.then(()=>syncChange(change)).catch(err=>setStatus('Synchronisierung fehlgeschlagen: '+errorText(err),'Fehler',false)); }
   async function pollRemote() { if(!user)return; try { const cloud=await fetchCloudState(); if(cloud.accounts.length)applyCloud(cloud); } catch(err) { setStatus('Synchronisierung fehlgeschlagen: '+errorText(err),'Fehler',false); } }
