@@ -55,7 +55,7 @@
       api('cash_books', { query: `select=id,name,created_at&owner_id=eq.${owner}&order=created_at.asc` }),
       api('cash_entries', { query: `select=id,account_id,entry_date,description,kind,amount,created_at&owner_id=eq.${owner}&order=entry_date.asc` })
     ]);
-    return { selected: books[0]?.id || null, accounts: books.map(b => ({ id: b.id, name: b.name, entries: entries.filter(e => e.account_id === b.id).map(e => ({ id:e.id, date:e.entry_date, description:e.description, income:e.kind === 'income' ? Number(e.amount) : 0, expense:e.kind === 'expense' ? Number(e.amount) : 0 })) })) };
+    const currentSelected = window.kassenApp.getState().selected;\n    const selected = books.some(b => b.id === currentSelected) ? currentSelected : (books[0]?.id || null);\n    return { selected, accounts: books.map(b => ({ id: b.id, name: b.name, entries: entries.filter(e => e.account_id === b.id).map(e => ({ id:e.id, date:e.entry_date, description:e.description, income:e.kind === 'income' ? Number(e.amount) : 0, expense:e.kind === 'expense' ? Number(e.amount) : 0 })) })) };
   }
   function hasLocalData(s) { return (s?.accounts || []).some(a => (a.entries || []).length) || (s?.accounts || []).length > 1; }
   async function seedCloud(local) {
