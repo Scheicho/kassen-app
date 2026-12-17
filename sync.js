@@ -57,6 +57,8 @@
     ]);
     const currentSelected = localStorage.getItem('ea-kassen-selected-v1') || window.kassenApp.getState().selected;
     const selected = books.some(b => b.id === currentSelected) ? currentSelected : (books[0]?.id || null);
+    const localOrder = new Map((window.kassenApp.getState().accounts || []).map((a,i)=>[a.id,i]));
+    books.sort((a,b)=>(localOrder.get(a.id)??Number.MAX_SAFE_INTEGER)-(localOrder.get(b.id)??Number.MAX_SAFE_INTEGER));
     return { selected, accounts: books.map(b => ({ id: b.id, name: b.name, entries: entries.filter(e => e.account_id === b.id).map(e => ({ id:e.id, date:e.entry_date, description:e.description, income:e.kind === 'income' ? Number(e.amount) : 0, expense:e.kind === 'expense' ? Number(e.amount) : 0 })) })) };
   }
   function hasLocalData(s) { return (s?.accounts || []).some(a => (a.entries || []).length) || (s?.accounts || []).length > 1; }
@@ -130,4 +132,3 @@
   });
   window.addEventListener('kassen:change',e=>enqueue(e.detail));
 })();
-
