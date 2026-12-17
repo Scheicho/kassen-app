@@ -1,2 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#176b55"/><path d="M120 144h272v42H120zm0 91h120v42H120zm0 91h120v42H120z" fill="#fff"/><path d="M329 269v-38h42v38h37v38h-37v38h-42v-38h-37v-38z" fill="#98e0be"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#13805d"/>
+  <text x="256" y="267" text-anchor="middle" dominant-baseline="central"
+        font-family="Arial, Helvetica, sans-serif" font-size="330" font-weight="700"
+        fill="#ffffff">€</text>
+</svg>
 
